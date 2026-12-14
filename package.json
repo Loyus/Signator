@@ -1,0 +1,100 @@
+{
+  "name": "loyus-signature-app",
+  "private": true,
+  "version": "1.6.4",
+  "description": "Éditeur libre de signatures de mail HTML (Outlook, Gmail, Apple Mail) pour associations et petites équipes",
+  "author": "Loyus Créations",
+  "main": "electron-main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "lint": "tsc --noEmit",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "electron:dev": "concurrently -k \"cross-env BROWSER=none npm run dev\" \"wait-on http://localhost:3000 && cross-env ELECTRON_START_URL=http://localhost:3000 electron .\"",
+    "electron:build": "vite build && electron-builder",
+    "build:mac": "vite build && electron-builder --mac",
+    "build:win": "vite build && electron-builder --win",
+    "build:all": "vite build && electron-builder -mw",
+    "dist": "npm run electron:build"
+  },
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.43.0",
+    "motion": "^12.38.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.2.2",
+    "vite": "^5.2.0",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "overrides": {
+    "@babel/core": "7.29.7",
+    "@babel/preset-env": "7.29.7",
+    "@babel/compat-data": "7.29.7",
+    "@babel/code-frame": "7.29.7",
+    "@babel/helper-plugin-utils": "7.29.7",
+    "@babel/helper-globals": "7.29.7",
+    "@babel/helper-validator-identifier": "7.29.7",
+    "@babel/helper-compilation-targets": "7.29.13",
+    "@babel/helper-string-parser": "7.29.15"
+  },
+  "resolutions": {
+    "@babel/core": "7.29.7",
+    "@babel/preset-env": "7.29.7",
+    "@babel/compat-data": "7.29.7",
+    "@babel/code-frame": "7.29.7",
+    "@babel/helper-plugin-utils": "7.29.7",
+    "@babel/helper-globals": "7.29.7",
+    "@babel/helper-validator-identifier": "7.29.7",
+    "@babel/helper-compilation-targets": "7.29.13",
+    "@babel/helper-string-parser": "7.29.15"
+  },
+  "build": {
+    "appId": "com.loyus.signature",
+    "productName": "Loyus Signature",
+    "files": [
+      "dist/**/*",
+      "electron-main.js",
+      "package.json",
+      "public/**/*",
+      "build/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "public/icon.png"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "public/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    },
+    "directories": {
+      "output": "dist-electron"
+    }
+  },
+  "license": "MIT"
+}

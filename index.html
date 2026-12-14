@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loyus Signature 1.6.4</title>
+    <meta name="description" content="Éditeur de signature de mail interactif et moderne par Loyus Créations." />
+    <meta property="og:title" content="Loyus Signature 1.6.4" />
+    <meta property="og:description" content="Éditeur de signature de mail interactif et moderne par Loyus Créations." />
+    
+    <meta name="theme-color" content="#F5F5F7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Loyus" />
+
+    <!-- FAVICON / ICON -->
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- ADOBE FONTS / TYPEKIT IMPORT -->
+    <link rel="stylesheet" href="https://use.typekit.net/whn0ebj.css">
+    <link rel="stylesheet" href="https://use.typekit.net/cqr8iev.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- HTML2CANVAS (For Export) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden; /* Prevent scrolling on the main app container */
+        background-color: #F5F5F7;
+      }
+      /* Custom Scrollbar for inner panels */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #D1D5DB;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #9CA3AF;
+      }
+
+      .noise-bg {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+      }
+      
+      .glass-text {
+        text-shadow: 
+          0 1px 0 rgba(255,255,255,0.8), 
+          0 -1px 0 rgba(0,0,0,0.1);
+      }
+
+      /* Particle Burst Animation for Header Logo */
+      .animate-particle {
+        animation: particleBurst 0.6s ease-out forwards;
+      }
+      @keyframes particleBurst {
+        0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+        100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
+      }
+
+      /* CRITICAL FIX FOR WINDOWS ELECTRON INPUTS */
+      /* This forces inputs to be selectable even inside draggable regions */
+      input, textarea, select, [contenteditable] {
+        -webkit-user-select: text !important;
+        user-select: text !important;
+        -webkit-app-region: no-drag !important;
+        cursor: text !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

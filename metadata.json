@@ -1,0 +1,8 @@
+{
+  "name": "Remix Loyus Signature 1.6.4",
+  "description": "Éditeur de signature de mail interactif et moderne par Loyus Créations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
