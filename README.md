@@ -5,6 +5,12 @@ Conçu pour les associations et les petites équipes qui veulent des signatures 
 
 Fonctionne dans le navigateur (application web installable) et en application de bureau (Electron).
 
+**Démo en ligne** : https://loyus.github.io/Signator/ *(disponible après activation de GitHub Pages, voir ci-dessous)*
+
+English version: [README.en.md](README.en.md)
+
+![Aperçu de l'éditeur](docs/screenshot-editor.png)
+
 ## Ce que fait l'outil
 
 - Éditeur visuel : nom, poste, coordonnées, logos, bannières, réseaux sociaux, bloc de don ou d'adhésion, newsletter.
@@ -18,18 +24,26 @@ Fonctionne dans le navigateur (application web installable) et en application de
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:3000
 ```
 
 Autres commandes :
 
 ```bash
+npm run lint       # vérification TypeScript
+npm test           # tests unitaires (vitest)
 npm run build      # vérification TypeScript + build web
 npm run build:mac  # application macOS (.dmg)
 npm run build:win  # application Windows (.exe)
 ```
 
 Les guides d'installation des applications de bureau sont dans `GUIDE_CREATION_EXECUTABLES.md`.
+
+## Polices
+
+Les polices s'affichent via Google Fonts (Inter) et via des kits Adobe Fonts référencés dans `index.html`.
+Ces kits appartiennent au créateur du projet : sur votre propre domaine, remplacez-les par vos kits
+(ou supprimez-les). Sans eux, l'éditeur retombe sur une police sans serif standard.
 
 ## Personnaliser pour votre structure
 
@@ -45,6 +59,11 @@ Pour adapter l'outil à votre organisation :
 
 Les signatures sont enregistrées dans le stockage local du navigateur. Aucune donnée n'est collectée.
 Ne publiez pas d'adresses mail, de numéros de téléphone ou de logos privés dans un dépôt public.
+
+## Contribuer
+
+Les idées, retours et contributions sont les bienvenus, surtout de la part d'autres associations et petites structures.
+Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
