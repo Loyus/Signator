@@ -335,9 +335,9 @@ export const INITIAL_DATA: SignatureData = {
       }
   ],
   logos: [
-      { id: 'l1', url: 'https://placehold.co/111x40/007AFF/FFFFFF?text=Logo+1', linkUrl: '', width: 111, isVisible: true },
-      { id: 'l2', url: 'https://placehold.co/80x40/509E2F/FFFFFF?text=Logo+2', linkUrl: '', width: 80, isVisible: true },
-      { id: 'l3', url: 'https://placehold.co/80x40/D4145A/FFFFFF?text=Logo+3', linkUrl: '', width: 80, isVisible: true }
+      { id: 'l1', url: 'https://raw.githubusercontent.com/Loyus/Signator/main/public/examples/logo-1.png', linkUrl: '', width: 111, isVisible: true },
+      { id: 'l2', url: 'https://raw.githubusercontent.com/Loyus/Signator/main/public/examples/logo-2.png', linkUrl: '', width: 111, isVisible: true },
+      { id: 'l3', url: 'https://raw.githubusercontent.com/Loyus/Signator/main/public/examples/logo-3.png', linkUrl: '', width: 111, isVisible: true }
   ],
   newsletter: {
       isVisible: false,

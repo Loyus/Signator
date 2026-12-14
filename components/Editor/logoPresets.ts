@@ -16,7 +16,7 @@ export const LOGO_PRESETS: LogoPreset[] = [
   {
     name: 'Logo exemple',
     variants: [
-      { url: 'https://placehold.co/111x40/007AFF/FFFFFF?text=Logo+exemple', label: 'Fixe', isAnimated: false }
+      { url: 'https://raw.githubusercontent.com/Loyus/Signator/main/public/examples/logo-1.png', label: 'Fixe', isAnimated: false }
     ]
   }
 ];
