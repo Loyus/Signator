@@ -15,7 +15,8 @@
     "build:mac": "vite build && electron-builder --mac",
     "build:win": "vite build && electron-builder --win",
     "build:all": "vite build && electron-builder -mw",
-    "dist": "npm run electron:build"
+    "dist": "npm run electron:build",
+    "test": "vitest run"
   },
   "dependencies": {
     "html2canvas": "^1.4.1",
@@ -35,7 +36,8 @@
     "tailwindcss": "^3.4.3",
     "typescript": "^5.2.2",
     "vite": "^5.2.0",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^2.1.9"
   },
   "overrides": {
     "@babel/core": "7.29.7",
