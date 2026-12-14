@@ -1,74 +1,78 @@
 # Loyus Signature
 
-Éditeur **libre et gratuit** de signatures de mail HTML, compatibles Outlook, Gmail et Apple Mail.
-Conçu pour les associations et les petites équipes qui veulent des signatures cohérentes sans payer un outil dédié.
+Un éditeur de signatures mail, gratuit et libre. On remplit ses infos, on ajuste le visuel, et on copie le résultat dans Outlook, Gmail ou Apple Mail.
 
-Fonctionne dans le navigateur (application web installable) et en application de bureau (Electron).
+[**Essayer la démo**](https://loyus.github.io/Signator/) · [English version](README.en.md)
 
-**Démo en ligne** : https://loyus.github.io/Signator/ *(disponible après activation de GitHub Pages, voir ci-dessous)*
+![L'éditeur en action](docs/demo.gif)
 
-English version: [README.en.md](README.en.md)
+## Pourquoi on l'a fait
 
-![Aperçu de l'éditeur](docs/screenshot-editor.png)
+À la Compagnie Déracinemoa, une compagnie de théâtre de rue installée à Metz et Nancy, on envoie beaucoup de mails : programmation, partenaires, presse, bénévoles. Chacun avait sa propre signature, avec des logos de tailles différentes et des liens qui cassaient d'un client mail à l'autre.
 
-## Ce que fait l'outil
+On a cherché un outil qui ne coûte rien et qui ne demande pas de créer un compte. On n'a pas trouvé, alors on l'a fait. Aujourd'hui toute l'équipe s'en sert, et comme on n'est pas la seule association dans ce cas, on le met à disposition.
 
-- Éditeur visuel : nom, poste, coordonnées, logos, bannières, réseaux sociaux, bloc de don ou d'adhésion, newsletter.
-- Plusieurs modèles de mise en page, modifiables bloc par bloc.
-- Export HTML prêt à coller dans votre messagerie.
-- Cartes de visite recto/verso.
-- Enregistrement local des signatures : rien n'est envoyé à un serveur, tout reste dans votre navigateur.
-- Aide à l'optimisation pour les assistants IA (métadonnées structurées).
+![Une signature dans un mail](docs/mise-en-situation.png)
 
-## Démarrer
+## Ce qu'on peut faire
+
+- Écrire son nom, son poste, ses coordonnées, et voir la signature se mettre à jour en direct.
+- Ajouter une photo, une bannière, des logos partenaires, ses réseaux sociaux.
+- Changer de modèle d'un clic (moderne, compact, horizontal, barre latérale...) ou composer le sien.
+- Ajouter un bouton « Faire un don » ou « Adhérer » si votre association en a besoin.
+- Copier le HTML pour le coller dans sa messagerie.
+- Préparer aussi une carte de visite recto verso, exportable en PDF.
+- Enregistrer plusieurs signatures, pour toute l'équipe.
+
+Tout reste dans votre navigateur. Il n'y a pas de serveur, pas de compte, et rien n'est envoyé nulle part.
+
+![La carte de visite](docs/carte-de-visite.png)
+
+## Le lancer chez vous
+
+Il faut Node.js (version 20 ou plus récente).
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev
 ```
 
-Autres commandes :
+Puis ouvrez http://localhost:3000.
+
+Quelques autres commandes utiles :
 
 ```bash
-npm run lint       # vérification TypeScript
-npm test           # tests unitaires (vitest)
-npm run build      # vérification TypeScript + build web
-npm run build:mac  # application macOS (.dmg)
-npm run build:win  # application Windows (.exe)
+npm test           # lance les tests
+npm run build      # fabrique la version à mettre en ligne
+npm run build:mac  # application macOS
+npm run build:win  # application Windows
 ```
 
-Les guides d'installation des applications de bureau sont dans `GUIDE_CREATION_EXECUTABLES.md`.
+La marche à suivre pour les applications de bureau est dans `GUIDE_CREATION_EXECUTABLES.md`.
 
-## Polices
+## L'adapter à votre association
 
-Les polices s'affichent via Google Fonts (Inter) et via des kits Adobe Fonts référencés dans `index.html`.
-Ces kits appartiennent au créateur du projet : sur votre propre domaine, remplacez-les par vos kits
-(ou supprimez-les). Sans eux, l'éditeur retombe sur une police sans serif standard.
+Les signatures, logos et bannières qui s'affichent au départ sont des exemples inventés. Pour mettre les vôtres :
 
-## Personnaliser pour votre structure
+- `types.ts` contient les données de départ et les signatures d'exemple.
+- `components/Editor/logoPresets.ts` pour vos logos.
+- `components/Editor/bannerPresets.ts` pour vos bannières et leurs liens.
+- `components/Editor/aiMetadata.ts` pour associer vos logos au nom de votre structure.
 
-Les signatures, logos et bannières fournis sont des **exemples fictifs** (images générées par placehold.co).
-Pour adapter l'outil à votre organisation :
+Un détail sur les polices : le fichier `index.html` appelle des kits Adobe Fonts qui appartiennent à Loyus Création. Sur votre propre site, remplacez-les par les vôtres ou retirez-les, l'éditeur se rabattra sur une police standard.
 
-- `types.ts` : données par défaut et signatures d'exemple (`INITIAL_DATA`, `PRESET_SIGNATURES`).
-- `components/Editor/logoPresets.ts` : vos logos.
-- `components/Editor/bannerPresets.ts` : vos bannières et leurs liens.
-- `components/Editor/aiMetadata.ts` : correspondance entre vos logos et le nom de l'organisation.
+Pensez aussi à ne jamais mettre de vraies adresses mail, de numéros ou de logos privés dans une copie publique du projet.
 
-## Confidentialité
+## Un coup de main ?
 
-Les signatures sont enregistrées dans le stockage local du navigateur. Aucune donnée n'est collectée.
-Ne publiez pas d'adresses mail, de numéros de téléphone ou de logos privés dans un dépôt public.
+Si vous voulez signaler un bug, proposer une idée, ou adapter l'outil pour une autre association, ouvrez un ticket. Tout est expliqué dans [CONTRIBUTING.md](CONTRIBUTING.md). On est une petite équipe, donc les demandes courtes et précises sont les plus faciles à traiter.
 
-## Contribuer
+## Qui est derrière
 
-Les idées, retours et contributions sont les bienvenus, surtout de la part d'autres associations et petites structures.
-Voir [CONTRIBUTING.md](CONTRIBUTING.md).
+Le projet est fait par Loyus Création, graphiste et chargé de communication à la Compagnie Déracinemoa. Je ne suis pas développeur de métier : j'ai construit l'éditeur avec l'aide d'outils d'IA (Google AI Studio au début, puis Claude), et je relis et teste tout moi-même.
+
+C'est le premier d'une série d'outils gratuits qu'on veut ouvrir aux petites structures culturelles.
 
 ## Licence
 
-[MIT](LICENSE). Vous pouvez utiliser, modifier et partager cet outil librement, y compris dans une association ou une entreprise.
-
-## Contexte
-
-Créé par Loyus Création pour répondre à un besoin concret d'association culturelle, puis partagé pour que d'autres structures puissent s'en servir.
+[MIT](LICENSE). Vous pouvez l'utiliser, le modifier et le partager librement, dans une association comme dans une entreprise.
