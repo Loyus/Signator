@@ -71,7 +71,9 @@ If you want to report a bug, suggest an idea, or adapt the tool for another asso
 
 ## Who is behind it
 
-The project is made by Loyus Création, graphic designer and communications officer at Compagnie Déracinemoa. I'm not a developer by trade. I built the editor with the help of AI tools (Google AI Studio at first, then Claude), and I review and test everything myself.
+The project is made by Loyus Création, graphic designer and communications officer at Compagnie Déracinemoa. I'm not a developer by trade, so most of the work was figuring out what was needed: listing the team's needs, researching how signatures behave from one email client to another, and testing every version before publishing it.
+
+For writing the code I used Google AI Studio at first, then Claude. The decisions, the research and the testing are mine.
 
 It's the first of a series of free tools we want to open up to small cultural organizations.
 

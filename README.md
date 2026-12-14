@@ -69,7 +69,9 @@ Si vous voulez signaler un bug, proposer une idée, ou adapter l'outil pour une 
 
 ## Qui est derrière
 
-Le projet est fait par Loyus Création, graphiste et chargé de communication à la Compagnie Déracinemoa. Je ne suis pas développeur de métier : j'ai construit l'éditeur avec l'aide d'outils d'IA (Google AI Studio au début, puis Claude), et je relis et teste tout moi-même.
+Le projet est fait par Loyus Création, graphiste et chargé de communication à la Compagnie Déracinemoa. Je ne suis pas développeur de métier, alors le gros du travail a été de comprendre ce qu'il fallait : recenser les besoins de l'équipe, chercher comment les signatures se comportent d'une messagerie à l'autre, et tester chaque version avant de la publier.
+
+Pour l'écriture du code, je me suis aidé de Google AI Studio au début, puis de Claude. Les choix, la recherche et les essais, c'est moi.
 
 C'est le premier d'une série d'outils gratuits qu'on veut ouvrir aux petites structures culturelles.
 
